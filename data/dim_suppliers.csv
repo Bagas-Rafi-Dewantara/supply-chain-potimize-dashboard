@@ -1,0 +1,11 @@
+supplier_id,supplier_name,contact_person,phone,email,address,lead_time_days
+S01,"Ashley, Nielsen and Sellers Corp",Katherine Rodriguez,(443)903-9117x182,josephbrennan@example.com,"Unit 8346 Box 5787, DPO AE 32994",13
+S02,Brown Inc Supplies,Crystal Robinson,603-910-5183,ambercummings@example.net,"6311 Gomez Loop, Shieldston, TX 86150",3
+S03,"Garcia, Powell and Morgan Corp",Danielle Lee,226.324.7317x810,gabrieltucker@example.org,"60647 Henderson Street, Mooreport, IL 08166",6
+S04,"Fitzgerald, Brown and Edwards Supplies",John Calhoun,220.381.2191x36193,ksandoval@example.net,"53462 Bryant Terrace Apt. 079, North Amandahaven, KS 17862",20
+S05,Ibarra-Suarez Solutions,Christopher Bass,001-449-680-8412x411,cassandra53@example.net,"740 Cynthia Village Suite 005, Lake Tina, GA 97655",19
+S06,Arnold-Patterson Global,Benjamin Ware,(280)659-8262,rachel05@example.org,"8692 Michelle Union, South Angel, WA 44041",7
+S07,Pham-Shields Global,Debra Cobb,560-573-3754,kellerraymond@example.com,"8685 Darrell Green Apt. 940, New Ryanmouth, NE 79958",5
+S08,"Wilson, Lam and Lee Solutions",Jeffrey Meyer,+1-635-661-5951,snguyen@example.com,"6299 Sullivan Village, West Justinchester, WY 76520",14
+S09,"Pena, Marshall and Ramos Global",John Santana,001-221-248-9513x4332,traceycarr@example.org,"676 Dylan Spurs, Port Michelleville, WI 56225",8
+S10,Thompson Ltd Corp,Amber Wright,872-978-8957,juliawells@example.com,"734 Jones Heights Apt. 455, East Edwardfurt, UT 20529",20
