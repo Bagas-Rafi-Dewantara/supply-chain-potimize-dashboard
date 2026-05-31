@@ -229,7 +229,7 @@ with st.sidebar:
     
     
     # 4. Tombol Aksi
-    st.button("⚡ Run Diagnostics & Sync", type="primary", use_container_width=True)
+    st.button("⚡ Run Diagnostics & Sync", type="primary", width="stretch")
 
 horizon_days = 30
 
@@ -298,7 +298,7 @@ with tab_exec:
             fig_macro_trend.add_trace(go.Scatter(x=fore_vol['ds'], y=fore_vol['yhat'], mode='lines+markers', name='Forecast', line=dict(color='#FF2400', width=3)))
             
             fig_macro_trend = apply_kinetic_layout(fig_macro_trend)
-            st.plotly_chart(fig_macro_trend, use_container_width=True)
+            st.plotly_chart(fig_macro_trend, width="stretch")
 
     with col_right:
         st.markdown("#### Inventory Health")
@@ -321,7 +321,7 @@ with tab_exec:
             
             fig_health = apply_kinetic_layout(fig_health)
             fig_health.update_layout(showlegend=True, legend=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5))
-            st.plotly_chart(fig_health, use_container_width=True)
+            st.plotly_chart(fig_health, width="stretch")
 
     # ── INSIGHT BLOCK: Executive Auto-Commentary ──────────────────────────
     st.markdown("---")
@@ -379,7 +379,7 @@ with tab_exec:
             ))
             fig_wow = apply_kinetic_layout(fig_wow)
             fig_wow.update_layout(yaxis_title="WoW Change (%)", height=280, margin=dict(t=10, b=10))
-            st.plotly_chart(fig_wow, use_container_width=True)
+            st.plotly_chart(fig_wow, width="stretch")
 
             top_up = wow[wow['wow_change'] > 0].tail(1)
             top_dn = wow[wow['wow_change'] < 0].head(1)
@@ -438,7 +438,7 @@ with tab_inv:
                                      hole=0.55)
                 fig_abc_pie = apply_kinetic_layout(fig_abc_pie)
                 fig_abc_pie.update_layout(showlegend=True, height=260, margin=dict(t=0,b=0,l=0,r=0))
-                st.plotly_chart(fig_abc_pie, use_container_width=True)
+                st.plotly_chart(fig_abc_pie, width="stretch")
 
                 for _, row in abc_rev.sort_values('abc_class').iterrows():
                     cls_color = {'A':'#FF2400','B':'#FFB85F','C':'#888888'}.get(row['abc_class'],'#888')
@@ -460,7 +460,7 @@ with tab_inv:
                 fig_stacked = apply_kinetic_layout(fig_stacked)
                 fig_stacked.update_layout(height=260, barmode='stack', legend=dict(orientation='h', y=-0.35))
                 fig_stacked.update_traces(marker_line_width=0)
-                st.plotly_chart(fig_stacked, use_container_width=True)
+                st.plotly_chart(fig_stacked, width="stretch")
 
         # ── Auto-Insights ──────────────────────────────────────────────────
         st.markdown("#### ABC Intelligence Briefing")
@@ -499,7 +499,7 @@ with tab_inv:
             st.error(f"**{len(class_a_critical)} Class A items are at risk!**")
             display_cols = ['product_name','current_stock','inventory_status','reorder_point','safety_stock']
             display_cols = [c for c in display_cols if c in class_a_critical.columns]
-            st.dataframe(class_a_critical[display_cols], hide_index=True, use_container_width=True)
+            st.dataframe(class_a_critical[display_cols], hide_index=True, width="stretch")
         else:
             st.success("All Class A items are healthy.")
             
@@ -539,7 +539,7 @@ with tab_inv:
                         height=500
                     )
                     
-                    st.plotly_chart(fig_treemap, use_container_width=True)
+                    st.plotly_chart(fig_treemap, width="stretch")
         
         st.markdown("---")
         
@@ -591,7 +591,7 @@ with tab_inv:
         # Render without column_config to avoid Styler conflict; show all rows via height
         st.dataframe(
             styled,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             height=min(35 * len(df_ledger) + 38, 600),  # auto-size, cap at 600px
         )
@@ -653,7 +653,7 @@ with tab_demand:
         fig_forecast = apply_kinetic_layout(fig_forecast)
         pname = prod_hist['product_name'].iloc[0] if 'product_name' in prod_hist.columns and not prod_hist.empty else sel_prod
         fig_forecast.update_layout(title=f"Demand Trajectory: {pname}", hovermode="x unified", height=420)
-        st.plotly_chart(fig_forecast, use_container_width=True)
+        st.plotly_chart(fig_forecast, width="stretch")
 
         # ── NEW: Seasonality Decomposition ────────────────────────────────
         if len(prod_hist) > 60:
@@ -674,7 +674,7 @@ with tab_demand:
                 fig_wd.update_traces(marker_line_width=0)
                 fig_wd = apply_kinetic_layout(fig_wd)
                 fig_wd.update_layout(height=250, margin=dict(t=10,b=10))
-                st.plotly_chart(fig_wd, use_container_width=True)
+                st.plotly_chart(fig_wd, width="stretch")
                 insight_card(f"<b>Peak Day:</b> Demand is highest on <b>{peak_day}</b>. Pre-position stock by the preceding day to avoid intraday shortages.", "neutral")
 
             with sc2:
@@ -696,7 +696,7 @@ with tab_demand:
                                    annotation_text="Baseline 100", annotation_font_color="#888888")
                 fig_seas = apply_kinetic_layout(fig_seas)
                 fig_seas.update_layout(height=250, margin=dict(t=10,b=10), yaxis_title="Seasonality Index")
-                st.plotly_chart(fig_seas, use_container_width=True)
+                st.plotly_chart(fig_seas, width="stretch")
                 peak_month = seas_idx.loc[seas_idx['Index'].idxmax(), 'Month']
                 peak_idx   = seas_idx['Index'].max()
                 insight_card(f"<b>Peak Month:</b> <b>{peak_month}</b> shows a seasonality index of <b>{peak_idx:.0f}</b> (100 = average). "
@@ -785,7 +785,7 @@ with tab_supplier:
         
         fig_scatter = apply_kinetic_layout(fig_scatter)
         fig_scatter.update_layout(height=400)
-        st.plotly_chart(fig_scatter, use_container_width=True)
+        st.plotly_chart(fig_scatter, width="stretch")
 
         # ── Quadrant auto-labels ───────────────────────────────────────────
         med_lt  = sup_agg['avg_lead_time'].median()
@@ -821,7 +821,7 @@ with tab_supplier:
         ))
         fig_var = apply_kinetic_layout(fig_var)
         fig_var.update_layout(height=300, xaxis_title="Std Dev of Lead Time (days)", yaxis_title="")
-        st.plotly_chart(fig_var, use_container_width=True)
+        st.plotly_chart(fig_var, width="stretch")
 
         most_consistent = sup_agg_sorted.iloc[0]
         insight_card(f"<b>Most Consistent Supplier:</b> <b>{most_consistent['supplier_name']}</b> has lead time σ = "
@@ -847,7 +847,7 @@ with tab_supplier:
         fig_otd_trend = apply_kinetic_layout(fig_otd_trend)
         fig_otd_trend.update_layout(height=240, yaxis_title="OTD %", yaxis_range=[0, 105],
                                     xaxis=dict(tickangle=-45, showgrid=False, gridcolor='rgba(255,255,255,0.05)'))
-        st.plotly_chart(fig_otd_trend, use_container_width=True)
+        st.plotly_chart(fig_otd_trend, width="stretch")
 
         recent_otd = monthly_otd.tail(3)['OTD_pct'].mean()
         older_otd  = monthly_otd.head(len(monthly_otd)-3)['OTD_pct'].mean() if len(monthly_otd) > 3 else recent_otd
@@ -867,7 +867,7 @@ with tab_supplier:
                 'lead_time_variance':'LT Variance (σ)','total_spend':'Total Spend ($)'
             }).style.format({'OTD %': '{:.1f}%', 'Avg LT (days)': '{:.1f}',
                              'LT Variance (σ)': '{:.1f}', 'Total Spend ($)': '${:,.0f}'}),
-            use_container_width=True, hide_index=True
+            width="stretch", hide_index=True
         )
     else:
         st.info("Purchase Order data not available.")
